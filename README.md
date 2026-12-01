@@ -6,14 +6,14 @@ A private writing and messaging environment. Write freely. Reveal selectively.
 
 ## Download
 
-Download [app-debug.apk](https://github.com/Swaynel/confusius/releases/download/v1.0.0/app-debug.apk).
+Download [Confusius-v1.0.0.apk](https://github.com/Swaynel/confusius/releases/download/v1.0.0/Confusius-v1.0.0.apk).
 
 ## Verify before you install
 
-1. Compare the file with `SHA256SUMS` (`sha256sum -c SHA256SUMS`).
-2. Check the signing certificate: `apksigner verify --print-certs app-debug.apk`. It must match this fingerprint, which never changes between releases:
+1. Download [`SHA256SUMS`](https://github.com/Swaynel/confusius/releases/download/v1.0.0/SHA256SUMS) and compare the APK (`sha256sum -c SHA256SUMS`).
+2. Check the signing certificate: `apksigner verify --print-certs Confusius-v1.0.0.apk`. It must match this fingerprint, which never changes between releases:
 
-   `SHA-256: (paste your certificate fingerprint here)`
+   `SHA-256: 85:04:3D:C1:14:C2:C0:FD:67:40:DA:4C:B5:47:FE:52:C0:C4:36:D1:EE:C8:CC:4B:A7:4E:FB:ED:24:A9:96:D7`
 
 If the fingerprint differs, do not install it.
 
@@ -21,7 +21,7 @@ If the fingerprint differs, do not install it.
 
 1. Open the APK. Android asks you to allow installs from your browser or file manager, once.
 2. To use the keyboard: Settings > System > Keyboard > On-screen keyboard > Manage, then switch on **Confusius Anywhere**. Android shows a warning that any keyboard can see what you type. That is standard for every keyboard. Confusius never sends anything off your phone.
-3. Updates are manual: download the new APK and install over the old one. [Obtainium](https://github.com/ImranR98/Obtainium) can watch this repository for you.
+3. Updates are manual. The first release-signed APK cannot install over the previously distributed debug-signed v1.0.0 APK. Uninstalling the debug build may remove locally stored notes and messaging keys; preserve anything important first. Future release-signed updates can install over earlier release-signed versions. [Obtainium](https://github.com/ImranR98/Obtainium) can watch this repository for you.
 
 ## What it does, honestly
 

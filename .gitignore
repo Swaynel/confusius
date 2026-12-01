@@ -30,3 +30,5 @@ android/.cxx/
 .opencode/
 .DS_Store
 Thumbs.db
+conf.psd
+.vercel

@@ -84,7 +84,7 @@ const noFocusSteal = (root) => root.querySelectorAll('button').forEach((b) => { 
 /* ---------- lock / welcome ---------- */
 function showLock() {
   cur = null; S = null; key = null; Confusius.Messaging.reset();
-  app.innerHTML = `<div class="lock"><h1>Confusius</h1><label for="pp" class="sr">Passphrase</label><input id="pp" type="password" placeholder="Passphrase" autocomplete="off"><div class="err" id="er"></div>${ib('go', 'unlock', 'Unlock', 'primary')}</div>`;
+  app.innerHTML = `<div class="lock"><div class="brand"><img src="assets/confusius-monogram.svg" alt=""><h1>Confusius</h1></div><label for="pp" class="sr">Passphrase</label><input id="pp" type="password" placeholder="Passphrase" autocomplete="off"><div class="err" id="er"></div>${ib('go', 'unlock', 'Unlock', 'primary')}</div>`;
   const go = async () => {
     $('#er').textContent = ''; $('#go').disabled = true;
     try {
@@ -119,7 +119,7 @@ function showLibrary() {
   setStatus = () => {};
   const badge = meta.vault ? `<button id="lk" class="badge ok" aria-label="Vault on. Tap to lock">${ic('lock', 16)}Encrypted</button>`
     : `<button id="nv" class="badge off" aria-label="Not encrypted. Open settings">${ic('unlock', 16)}Not encrypted</button>`;
-  app.innerHTML = `<section class="lib"><div class="bar"><h1>Confusius</h1><div class="acts">${badge}${ib('msgs', 'msg', 'Messages', 'ghost')}${ib('st', 'sliders', 'Settings', 'ghost')}</div></div>
+  app.innerHTML = `<section class="lib"><div class="bar"><div class="brand"><img src="assets/confusius-monogram.svg" alt=""><h1>Confusius</h1></div><div class="acts">${badge}${ib('msgs', 'msg', 'Messages', 'ghost')}${ib('st', 'sliders', 'Settings', 'ghost')}</div></div>
     <div class="sbox">${ic('search', 18)}<input type="search" id="q" placeholder="Search" aria-label="Search notes"></div><div id="list"></div>
     ${ib('new', 'plus', 'New note', 'primary fab')}</section>`;
   const draw = () => {
@@ -335,7 +335,7 @@ document.addEventListener('visibilitychange', async () => {
   S.settings = Object.assign(defaults(), S.settings);
   if (first) { saveMeta(); }
   showLibrary();
-  if (first) sheet('Confusius', `<div class="grid"><button class="tile primary" id="v" aria-label="Encrypt notes with a vault">${ic('lock', 30)}<span>Vault</span></button><button class="tile" id="s" aria-label="Start writing">${ic('pen', 30)}<span>Write</span></button></div>`,
+  if (first) sheet('Welcome', `<img class="welcome-logo" src="assets/confusius-monogram.svg" alt="Confusius monogram"><div class="grid"><button class="tile primary" id="v" aria-label="Encrypt notes with a vault">${ic('lock', 30)}<span>Vault</span></button><button class="tile" id="s" aria-label="Start writing">${ic('pen', 30)}<span>Write</span></button></div>`,
     (r, close) => { $('#s', r).onclick = close; $('#v', r).onclick = () => { close(); askPassphrase(); }; });
 })();
 })();

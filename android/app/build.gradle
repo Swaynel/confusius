@@ -8,7 +8,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,11 +16,64 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    def releaseStoreFile = System.getenv('CONFUSIUS_UPLOAD_STORE_FILE')
+    def releaseStorePassword = System.getenv('CONFUSIUS_UPLOAD_STORE_PASSWORD')
+    def releaseKeyAlias = System.getenv('CONFUSIUS_UPLOAD_KEY_ALIAS')
+    def releaseKeyPassword = System.getenv('CONFUSIUS_UPLOAD_KEY_PASSWORD')
+    def releaseSigningConfigured = [releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword]
+        .every { it != null && !it.isEmpty() }
+
+    if (releaseSigningConfigured) {
+        signingConfigs {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (releaseSigningConfigured) {
+                signingConfig signingConfigs.release
+            }
         }
+    }
+
+    applicationVariants.all { variant ->
+        if (variant.buildType.name == 'release') {
+            variant.outputs.each { output ->
+                output.outputFileName = "Confusius-v${variant.versionName}.apk"
+            }
+        }
+    }
+}
+
+tasks.register('validateReleaseSigning') {
+    doLast {
+        def required = [
+            CONFUSIUS_UPLOAD_STORE_FILE: System.getenv('CONFUSIUS_UPLOAD_STORE_FILE'),
+            CONFUSIUS_UPLOAD_STORE_PASSWORD: System.getenv('CONFUSIUS_UPLOAD_STORE_PASSWORD'),
+            CONFUSIUS_UPLOAD_KEY_ALIAS: System.getenv('CONFUSIUS_UPLOAD_KEY_ALIAS'),
+            CONFUSIUS_UPLOAD_KEY_PASSWORD: System.getenv('CONFUSIUS_UPLOAD_KEY_PASSWORD')
+        ]
+        def missing = required.findAll { name, value -> value == null || value.isEmpty() }.keySet()
+        if (!missing.isEmpty()) {
+            throw new GradleException("Release signing is not configured. Set: ${missing.join(', ')}")
+        }
+        if (!file(required.CONFUSIUS_UPLOAD_STORE_FILE).isFile()) {
+            throw new GradleException('Release signing keystore file does not exist.')
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name == 'preReleaseBuild') {
+        dependsOn tasks.named('validateReleaseSigning')
     }
 }
 

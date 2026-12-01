@@ -1,9 +1,29 @@
-DRAFT. Have a lawyer review this before relying on it.
+Confusius Proprietary License
 
-Confusius (c) YEAR YOUR NAME OR COMPANY. All rights reserved.
+Copyright (c) 2026 Swaynel. All rights reserved.
 
-You may install and use Confusius free of charge for personal or business use.
-You may not copy, modify, redistribute, sell, reverse engineer or decompile it, except where the law allows this despite this restriction.
-"Confusius" is a name and mark of its owner; this licence does not grant any right to use it.
-Confusius is provided "as is", without warranty of any kind. To the extent the law allows, the owner is not liable for any loss arising from its use, including loss of data or messages. Visual disguise is not encryption; read the README for what each mode does and does not protect.
-This licence may change in future releases.
+This license applies to the Confusius application and its accompanying
+documentation and artwork (the "Software").
+
+Permission is granted to install and use the Software for personal or business
+purposes. This permission is free of charge, non-exclusive, non-transferable,
+and does not include the right to distribute or sublicense the Software.
+
+You may not copy, modify, adapt, publish, sell, rent, sublicense, or redistribute
+the Software or any part of it without prior written permission from the
+copyright holder. You may not reverse engineer or decompile the Software except
+to the extent that applicable law expressly permits this despite this
+restriction.
+
+All rights not expressly granted above are reserved. This license does not
+grant permission to use the Confusius name, logo, or other branding to endorse
+or promote another product or service.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING ANY WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, OR NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE
+COPYRIGHT HOLDER IS NOT LIABLE FOR ANY DAMAGES OR LOSSES ARISING FROM USE OF
+THE SOFTWARE.
+
+This license does not limit rights that cannot legally be limited. It applies
+to this release; a later release may be distributed under different terms.
