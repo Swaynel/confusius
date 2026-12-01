@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Confusius Anywhere",
+  "version": "0.2.0",
+  "description": "Write freely. Reveal selectively. Disguise text before you send it from any web page, and reveal Confusius disguises.",
+  "action": { "default_popup": "popup.html", "default_title": "Confusius Anywhere" },
+  "permissions": ["activeTab", "scripting", "clipboardRead", "clipboardWrite"]
+}

@@ -1,0 +1,32 @@
+# Node dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Android and Gradle generated files
+android/.gradle/
+android/**/build/
+android/local.properties
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.apk
+*.aab
+*.ap_
+*.aar
+*.dex
+*.class
+
+# Local secrets and signing keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+
+# Local editor and OS files
+.idea/
+*.iml
+.opencode/
+.DS_Store
+Thumbs.db

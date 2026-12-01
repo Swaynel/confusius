@@ -1,0 +1,37 @@
+CONFUSIUS — PRODUCT SPECIFICATION
+
+PRODUCT OVERVIEW
+
+Confusius is a local-first writing and messaging product for composing text privately, disguising text before sharing, and exchanging encrypted messages. It consists of an Android app, an optional Android keyboard, and a Chrome/Edge extension. It has no hosted backend: users share message payloads through other apps or the system share sheet.
+
+NOTES AND PRIVACY CONTROLS
+
+The app provides a searchable library of notes and an editor with undo/redo. Notes can be divided into four privacy zones: Public, Personal, Confidential, and Highly sensitive. Users can assign zones to text scopes and choose the zone for new typing.
+
+Four views—Default, Public, Private, and Full access—control which zones are readable. Users can customize each view. Text can be revealed or concealed by scope, held open temporarily with Hold to peek, and set to auto-conceal after 5, 15, 30, or 60 seconds. The app can conceal text when it leaves the foreground.
+
+Optional detection rules identify email addresses, numbers and money, names, # lines, and user-defined words. Rules assign text to a zone and only move it toward greater privacy.
+
+MESSAGING MODES
+
+The Messages area supports three modes:
+
+- Disguise: Produces a reversible, shape-preserving text format that Confusius can reveal. This is a visual disguise, not encryption; anyone with Confusius can read it.
+- Private: Encrypts a message for one contact using ECDH P-256, HKDF-SHA256, and AES-256-GCM. Contacts are added using shareable codes, with safety numbers available for verification.
+- Key: Encrypts messages with a generated shared phrase. Anyone who has that phrase can read messages made with it.
+
+Messages can be pasted into Confusius or shared to the Android app from another app. Sending opens the system share sheet; the user chooses an app and sends the message themselves. Confusius does not relay messages through a server.
+
+Received messages are retained only when the notes vault is enabled; retention defaults to seven days and can be changed. The app flags previously opened message IDs but allows them to be opened again.
+
+ANDROID KEYBOARD AND BROWSER EXTENSION
+
+The Confusius Anywhere keyboard supports Disguise, Private, Key, and Reveal modes. It previews exactly what it will insert. It does not send text automatically and is unavailable in password fields. Reveal reads the clipboard only after the user taps the read control. Keyboard access to messaging keys can be disabled in Message settings.
+
+The Chrome/Edge extension supports Disguise and Reveal. It can insert disguised text into the active page; it does not support Private or Key messaging.
+
+LOCAL STORAGE AND CURRENT LIMITS
+
+Notes are stored on the device. The optional vault encrypts note data with AES-GCM using a key derived from the user’s passphrase with PBKDF2-SHA256. On Android, messaging key material is held in a local encrypted store protected by an Android Keystore key.
+
+There is no account system, cloud sync, or message-delivery service. iOS keyboard support, QR pairing, group chats, and forward secrecy are not implemented. Private messaging currently uses static keys and does not provide forward secrecy.

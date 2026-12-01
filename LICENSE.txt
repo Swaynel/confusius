@@ -1,0 +1,9 @@
+DRAFT. Have a lawyer review this before relying on it.
+
+Confusius (c) YEAR YOUR NAME OR COMPANY. All rights reserved.
+
+You may install and use Confusius free of charge for personal or business use.
+You may not copy, modify, redistribute, sell, reverse engineer or decompile it, except where the law allows this despite this restriction.
+"Confusius" is a name and mark of its owner; this licence does not grant any right to use it.
+Confusius is provided "as is", without warranty of any kind. To the extent the law allows, the owner is not liable for any loss arising from its use, including loss of data or messages. Visual disguise is not encryption; read the README for what each mode does and does not protect.
+This licence may change in future releases.
